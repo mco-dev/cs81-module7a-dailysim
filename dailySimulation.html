@@ -10,10 +10,22 @@
   <div id="output" style="margin-top: 40px; font-size: 1.5rem;"></div>
 
   <script>
+    let activities = ['Programming', 'Cooking', 'Cleaning', 'Sports', 'Reading', 'Shopping']; // Create and initialize activities array
+    let counter = 0; // Create and initialize counter to use with array
     const output = document.getElementById("output");
-    
-   // # ADD CODE HERE
-
+    function displayText() {
+      if (counter < activities.length) { // Check if counter is less than length of activity array
+        output.innerHTML += activities[counter] + '<br>'; // Display current activity on page with a line break
+        setTimeout(console.log(activities[counter])); // Show current activity in console
+        setTimeout(displayText, 1000); // Add to webpage at with 1 second wait time
+        counter++; // Increment counter
+      } else {
+        let time = Math.round(Math.random()*1000); // Generated a randon number between 100 and 1000
+        setTimeout(() => output.innerHTML += `Done! Random time @ ${time}ms`, time); // Using the random number for timeout variable and displaying it
+        setTimeout(() => console.log(`Done! Random time @ ${time}ms`), time)
+      }
+    }
+    displayText();
   </script>
 
 </body>
